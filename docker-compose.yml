@@ -11,18 +11,6 @@ services:
     volumes:
       - db-data:/var/lib/postgresql/data
 
-  app:
-    build: 
-      context: .
-      args:
-        # Buraya gerçek veya dummy bir url yaz, build sırasında çalışması yeterli
-        DATABASE_URL: postgresql://postgres:1008@db:5432/TodoDb
-    ports:
-      - '3000:3000'
-    environment:
-      DATABASE_URL: postgresql://postgres:1008@db:5432/TodoDb
-    depends_on:
-      - db
 
 volumes:
   db-data:
